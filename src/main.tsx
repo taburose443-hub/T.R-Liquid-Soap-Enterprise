@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { ArrowRight, Check, ChevronDown, Droplet, Heart, Leaf, MapPin, Menu, Phone, ShieldCheck, ShoppingCart, Sparkles, Star, X } from 'lucide-react'
 import './styles.css'
+import './faq.css'
 
 const links = [
   { label: 'Home', to: '/' },
@@ -78,11 +79,68 @@ const pageData: Record<string, {eyebrow:string; title:string; intro:string; bloc
   about: { eyebrow:'Our story', title:'A little care in every drop.', intro:'T.R Liquid Soap is locally made in Bibihidi Zone Two, Village Three. We make everyday cleaning simple, dependable, and kind to the people you love.', blocks:['Made with care, right here in our community.','A hardworking clean for the home, every day.','Here to help families build healthy habits.'] },
   products: { eyebrow:'Made for everyday life', title:'One soap. So many uses.', intro:'Bring a fresh, dependable clean to the routines that keep your home running.', blocks:['Hand washing','Laundry','Utensils & dishes'] },
   benefits: { eyebrow:'The T.R difference', title:'A clean you can feel good about.', intro:'Powerful everyday cleaning, made with your family and home in mind.', blocks:['Helps wash away dirt and germs.','Gentle-feeling for regular hand washing.','A versatile choice for household cleaning.'] },
-  faqs: { eyebrow:'Good to know', title:'Frequently asked questions', intro:'A few quick answers about T.R Liquid Soap.', blocks:['What can I use T.R Liquid Soap for?  Use it for hand washing, laundry, and utensils.','Where can I buy it?  Contact us directly to ask about availability and ordering.','How do I place an order?  Call, email, or send us a message through our contact page.'] },
   contact: { eyebrow:'We’re happy to help', title:'Let’s get in touch.', intro:'Ask us about our soap, availability, or placing an order. We would love to hear from you.', blocks:['Call us: +256 788 948 645','Email: trliquidsoap@gmail.com','Find us: Bibihidi Zone Two, Village Three'] },
 }
 
+const faqItems = [
+  { question: 'What can I use T.R Liquid Soap for?', answer: 'It is made for everyday hand washing, laundry, and washing dishes and utensils.' },
+  { question: 'Where is T.R Liquid Soap made?', answer: 'T.R Liquid Soap is made locally in Bibihidi Zone Two, Village Three.' },
+  { question: 'How can I place an order?', answer: <>Call us at <a href="tel:+256788948645">+256 788 948 645</a>, email <a href="mailto:trliquidsoap@gmail.com">trliquidsoap@gmail.com</a>, or <Link to="/contact">send us a message</Link>.</> },
+  { question: 'What sizes and prices are available?', answer: 'Please contact us for current sizes, prices, and availability.' },
+  { question: 'Do you deliver?', answer: 'Contact us with your location and we can confirm current delivery options.' },
+  { question: 'Can I ask about ingredients or product suitability?', answer: 'Yes. Contact us and we will help with the product information available to us.' },
+]
+
+function FAQPage() {
+  const [openItems, setOpenItems] = React.useState<number[]>([])
+
+  function toggleItem(index: number) {
+    setOpenItems(current => current.includes(index)
+      ? current.filter(item => item !== index)
+      : [...current, index])
+  }
+
+  return <main className="content-page">
+    <div className="page-hero">
+      <span className="eyebrow"><Leaf size={17}/>Good to know</span>
+      <h1>Frequently asked questions</h1>
+      <p>Answers about using T.R Liquid Soap, ordering, and getting in touch with us.</p>
+    </div>
+    <section className="faq-list" aria-label="Frequently asked questions">
+      {faqItems.map((item, index) => {
+        const isOpen = openItems.includes(index)
+        const questionId = `faq-question-${index + 1}`
+        const answerId = `faq-answer-${index + 1}`
+
+        return <article className={`faq-item${isOpen ? ' open' : ''}`} key={item.question}>
+          <h2>
+            <button
+              className="faq-question"
+              id={questionId}
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={answerId}
+              onClick={() => toggleItem(index)}
+            >
+              <span>{item.question}</span>
+              <ChevronDown size={23} aria-hidden="true"/>
+            </button>
+          </h2>
+          <div className="faq-answer" id={answerId} aria-labelledby={questionId} hidden={!isOpen}>
+            <p>{item.answer}</p>
+          </div>
+        </article>
+      })}
+    </section>
+    <div className="faq-contact">
+      <p>Still have a question?</p>
+      <Link to="/contact" className="learn-pill">Contact Us <ArrowRight size={18}/></Link>
+    </div>
+  </main>
+}
+
 function ContentPage({name}: {name:string}) {
+  if (name === 'faqs') return <FAQPage/>
   const data = pageData[name]
   return <main className="content-page"><div className="page-hero"><span className="eyebrow"><Leaf size={17}/>{data.eyebrow}</span><h1>{data.title}</h1><p>{data.intro}</p></div><div className={`info-grid ${name}`}>{data.blocks.map((block,i)=><article className="info-card" key={block}><span className="info-icon">{name==='faqs'?<ChevronDown/>:name==='contact'?<Phone/>:name==='products'?<Droplet/>:<Check/>}</span><p>{block}</p>{name==='products'&&<span className={`mini-photo crop-${i}`}/>}</article>)}</div>{name==='contact'&&<a className="hero-cta page-cta" href="https://wa.me/256788948645">Message Us <span><ArrowRight/></span></a>}</main>
 }
