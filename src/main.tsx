@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { ArrowRight, Check, ChevronDown, Droplet, Heart, Leaf, MapPin, Menu, Phone, ShieldCheck, ShoppingCart, Sparkles, Star, X } from 'lucide-react'
 import './styles.css'
 
@@ -89,7 +89,7 @@ function ContentPage({name}: {name:string}) {
 
 function Footer() { return <footer className="footer"><Brand/><span>Cleanliness you can trust.</span><small>© {new Date().getFullYear()} T.R Liquid Soap</small></footer> }
 function App() {
-  return <BrowserRouter><Header/><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<ContentPage name="about"/>}/><Route path="/products" element={<ContentPage name="products"/>}/><Route path="/benefits" element={<ContentPage name="benefits"/>}/><Route path="/faqs" element={<ContentPage name="faqs"/>}/><Route path="/contact" element={<ContentPage name="contact"/>}/><Route path="*" element={<Home/>}/></Routes><Footer/></BrowserRouter>
+  return <HashRouter><Header/><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<ContentPage name="about"/>}/><Route path="/products" element={<ContentPage name="products"/>}/><Route path="/benefits" element={<ContentPage name="benefits"/>}/><Route path="/faqs" element={<ContentPage name="faqs"/>}/><Route path="/contact" element={<ContentPage name="contact"/>}/><Route path="*" element={<Home/>}/></Routes><Footer/></HashRouter>
 }
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>)
